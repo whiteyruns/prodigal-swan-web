@@ -1,35 +1,49 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Anton, Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import {
+  Barlow,
+  Barlow_Condensed,
+  Big_Shoulders,
+  Big_Shoulders_Stencil,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
 import "./globals.css";
 
-const inter = Inter({
+const bsStencil = Big_Shoulders_Stencil({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-inter",
+  weight: "variable",
+  axes: ["opsz"],
+  variable: "--font-bs-stencil",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const bs = Big_Shoulders({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
+  weight: "variable",
+  axes: ["opsz"],
+  variable: "--font-bs",
   display: "swap",
 });
 
-const anton = Anton({
+const barlow = Barlow({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-anton",
+  weight: ["400", "500", "600"],
+  variable: "--font-barlow",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow-condensed",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -118,7 +132,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${anton.variable} ${jetbrains.variable}`}
+      data-theme="shop"
+      className={`${bsStencil.variable} ${bs.variable} ${barlow.variable} ${barlowCondensed.variable} ${plexMono.variable}`}
     >
       <body>
         <Script

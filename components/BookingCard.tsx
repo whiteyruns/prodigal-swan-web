@@ -2,96 +2,75 @@ import { Reveal } from "./Reveal";
 import { BookingForm } from "./BookingForm";
 
 const includes = [
-  { n: "01", t: "Trained driver for the full event", b: "incl." },
-  { n: "02", t: "Certified fire operator and propane", b: "incl." },
-  { n: "03", t: "Full LED light show, programmed to your event", b: "incl." },
-  { n: "04", t: "Sound system with DJ input", b: "incl." },
-  { n: "05", t: "Transport to and from the venue", b: "incl." },
-  { n: "06", t: "Insurance & permitting on request", b: "add-on" },
+  { t: "Trained driver for the full event", b: "Incl." },
+  { t: "Certified fire operator and propane", b: "Incl." },
+  { t: "Full LED light show, programmed to your event", b: "Incl." },
+  { t: "Sound system with DJ input", b: "Incl." },
+  { t: "Transport to and from the venue", b: "Incl." },
+  { t: "Insurance and permitting", b: "On request" },
 ];
 
 export function BookingCard() {
   return (
-    <section
-      id="booking"
-      className="relative px-8 py-[140px] max-md:px-5 max-md:py-20"
-      style={{
-        background:
-          "radial-gradient(900px 500px at 80% 50%, rgba(232,145,58,.10), transparent 60%), var(--color-ink)",
-      }}
-    >
-      <div className="mx-auto max-w-[1320px]">
-        <div className="grid grid-cols-[1.1fr_0.9fr] items-center gap-20 max-[980px]:grid-cols-1 max-[980px]:gap-12">
+    <>
+      <div className="hazard-band" aria-hidden />
+      <section id="booking" className="px-6 py-20 md:px-12 md:py-24">
+        <div className="mx-auto grid max-w-[1344px] items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <Reveal>
-              <div className="font-mono text-[11px] uppercase tracking-[0.4em] text-dust">
-                § 06 / Booking
+              <div className="flex items-center gap-3 font-mono text-[12px] uppercase leading-4 tracking-[0.12em] text-muted">
+                <span>07 / Booking</span>
+                <span aria-hidden className="h-px flex-1 bg-seam" />
               </div>
-            </Reveal>
-            <Reveal>
               <h2
-                className="mb-6 mt-3 font-display uppercase text-bone"
-                style={{
-                  fontSize: "clamp(56px, 8vw, 128px)",
-                  lineHeight: 0.88,
-                  letterSpacing: "-0.01em",
-                }}
+                className="mb-6 mt-8 font-stencil font-black uppercase text-ink"
+                style={{ fontSize: "clamp(56px, 9vw, 128px)", lineHeight: 0.86 }}
               >
                 Hire the
                 <br />
-                <span className="text-flame">swan.</span>
+                <span className="text-flame-text">swan.</span>
               </h2>
-            </Reveal>
-
-            <Reveal delay={1}>
-              <div className="mb-8 inline-flex items-baseline gap-3.5 border border-hairline bg-flame/[0.04] px-5 py-3.5">
-                <span className="font-display text-4xl tracking-[0.02em] text-flame">
-                  $5,000
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-ash">
-                  / 6-hour event
-                </span>
-              </div>
-            </Reveal>
-
-            <Reveal delay={2}>
-              <p className="mb-9 max-w-[560px] font-serif text-[22px] italic leading-[1.5] text-ember">
+              <p className="mb-10 max-w-[52ch] text-[21px] font-medium leading-[31px] text-ink">
                 Festivals, parades, brand activations, film shoots, weddings
                 that have given up on subtle. Vegas-based, willing to travel,
                 terms negotiable for anything weirder than the list.
               </p>
             </Reveal>
-
-            <Reveal delay={3}>
+            <Reveal>
               <BookingForm />
             </Reveal>
           </div>
 
-          <Reveal delay={1}>
-            <ul className="grid grid-cols-1 gap-0 border-t border-hairline-2">
-              {includes.map((row) => (
-                <li
-                  key={row.n}
-                  className="grid grid-cols-[36px_1fr_auto] items-center gap-4 border-b border-hairline-2 py-4"
-                >
-                  <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-dust">
-                    // {row.n}
-                  </span>
-                  <span className="text-base text-bone">{row.t}</span>
-                  <span
-                    className={[
-                      "font-mono text-[10px] uppercase tracking-[0.28em]",
-                      row.b === "incl." ? "text-flame" : "text-dust",
-                    ].join(" ")}
-                  >
-                    {row.b}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <Reveal>
+            <div className="border-2 border-weld bg-surface shadow-[var(--shadow-bench)]">
+              <div className="flex justify-between gap-3 border-b-2 border-dashed border-weld px-4 py-3 font-mono text-[12px] uppercase leading-4 tracking-[0.12em] text-muted">
+                <span>Work order · Booking</span>
+                <span>Las Vegas NV</span>
+              </div>
+              <div className="p-4 md:p-6">
+                <div className="font-display text-[64px] font-black leading-[0.9] text-ink">$5,000</div>
+                <p className="mb-5 mt-1 font-mono text-[15px] font-medium uppercase leading-[22px] text-muted">
+                  Per event · 6 hours
+                </p>
+                <ul className="m-0 list-none p-0">
+                  {includes.map((row) => (
+                    <li
+                      key={row.t}
+                      className="grid grid-cols-[18px_1fr_auto] items-center gap-3 border-b border-seam py-2 text-[15px] leading-[22px] text-ink last:border-b-0"
+                    >
+                      <span className="check-box" aria-hidden />
+                      <span>{row.t}</span>
+                      <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
+                        {row.b}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </Reveal>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

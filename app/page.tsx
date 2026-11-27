@@ -4,6 +4,7 @@ import { BandSection } from "@/components/BandSection";
 import { SpecsTable } from "@/components/SpecsTable";
 import { SchematicsSection } from "@/components/SchematicsSection";
 import { GallerySection } from "@/components/GallerySection";
+import { PressSection } from "@/components/PressSection";
 import { EcosystemSection } from "@/components/EcosystemSection";
 import { BookingCard } from "@/components/BookingCard";
 
@@ -15,32 +16,28 @@ export default function HomePage() {
       <BandSection
         quote={
           <>
-            &ldquo;Redemption&rsquo;s for suckers —{" "}
-            <em className="not-italic text-flame">
-              <span className="italic">this swan&rsquo;s here to burn shit down.</span>
-            </em>
-            &rdquo;
+            Redemption&rsquo;s for suckers —{" "}
+            <em>this swan&rsquo;s here to burn shit down.</em>
           </>
         }
-        caption="// Plate 002 — Playa, Burning Man"
-        background="url('/images/playa-burningman.jpg') center / cover no-repeat var(--color-ink-2)"
+        caption="Playa · Burning Man"
+        image="/images/playa-burningman.jpg"
+        alt="The open Black Rock playa at golden hour, mountains and the city on the horizon."
       />
       <SpecsTable />
       <SchematicsSection />
       <BandSection
         quote={
           <>
-            &ldquo;We broke it,{" "}
-            <em className="not-italic text-flame">
-              <span className="italic">we fixed it,</span>
-            </em>{" "}
-            now duck.&rdquo;
+            We broke it, we fixed it, <em>now duck.</em>
           </>
         }
-        caption="// Plate 003 — Sunset Dancer"
-        background="url('/images/sunset-dancer.jpg') center / cover no-repeat var(--color-ink-2)"
+        caption="Sunset dancer"
+        image="/images/sunset-dancer.jpg"
+        alt="A dancer standing on the Swan's back, silhouetted against the low sun."
       />
       <GallerySection />
+      <PressSection />
       <EcosystemSection />
       <BookingCard />
     </>

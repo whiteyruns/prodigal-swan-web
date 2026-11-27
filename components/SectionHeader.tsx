@@ -3,39 +3,42 @@ import { Reveal } from "./Reveal";
 type Props = {
   num: string; // e.g. "01"
   kicker: string; // e.g. "Origin"
-  title: React.ReactNode; // can include <span className="text-flame">accent</span>
-  side?: React.ReactNode; // optional right-side editorial paragraph
+  /** Wrap the punchline word(s) in <em> to set them in flame-text. */
+  title: React.ReactNode;
+  side?: React.ReactNode; // optional right-hand paragraph
+  as?: "h1" | "h2";
 };
 
-export function SectionHeader({ num, kicker, title, side }: Props) {
+/** StencilHeading: stamped mono slug + seam rule, then the stencil title. */
+export function SectionHeader({ num, kicker, title, side, as = "h2" }: Props) {
+  const Tag = as;
   return (
-    <div className="mb-16 flex flex-wrap items-end justify-between gap-10">
-      <div>
+    <div className="mb-12 grid gap-8 md:mb-16">
+      <Reveal>
+        <div className="flex items-center gap-3 font-mono text-[12px] uppercase leading-4 tracking-[0.12em] text-muted">
+          <span>
+            {num} / {kicker}
+          </span>
+          <span aria-hidden className="h-px flex-1 bg-seam" />
+        </div>
+      </Reveal>
+      <div className="flex flex-wrap items-end justify-between gap-8">
         <Reveal>
-          <div className="font-mono text-[11px] uppercase tracking-[0.4em] text-dust">
-            § {num} / {kicker}
-          </div>
-        </Reveal>
-        <Reveal>
-          <h2
-            className="mt-3 font-display uppercase text-bone"
-            style={{
-              fontSize: "clamp(48px, 7vw, 108px)",
-              lineHeight: 0.9,
-              letterSpacing: "-0.01em",
-            }}
+          <Tag
+            className="font-stencil font-black uppercase text-ink [&_em]:not-italic [&_em]:text-flame-text"
+            style={{ fontSize: "clamp(48px, 8vw, 104px)", lineHeight: 0.88 }}
           >
             {title}
-          </h2>
+          </Tag>
         </Reveal>
+        {side && (
+          <Reveal>
+            <p className="max-w-[400px] text-[17px] leading-[27px] text-muted">
+              {side}
+            </p>
+          </Reveal>
+        )}
       </div>
-      {side && (
-        <Reveal delay={1}>
-          <p className="max-w-[380px] text-[15px] leading-relaxed text-ash">
-            {side}
-          </p>
-        </Reveal>
-      )}
     </div>
   );
 }

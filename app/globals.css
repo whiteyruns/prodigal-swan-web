@@ -1,33 +1,67 @@
 @import "tailwindcss";
 
+/*
+  Prodigal Swan — fabrication-shop design system.
+  Token values mirror the "Prodigal Swan" design system (tokens.json).
+  Two themes: "shop" (default, daylight on galvanized steel) and
+  "night" (blued steel after dark). Put data-theme="night" on any
+  section to flip it.
+*/
+
 @theme {
-  /* Surfaces — warmer, deeper than the old palette */
-  --color-ink: #0a0907;
-  --color-ink-2: #100d0a;
-  --color-ink-3: #15110d;
-  --color-ink-4: #1c1814;
+  /* Surfaces */
+  --color-ground: #e7e5e0;
+  --color-surface: #f4f3f0;
+  --color-plate: #d3d1cb;
+  --color-seam: #a9a69e;
+  --color-weld: #17181a;
 
   /* Text */
-  --color-bone: #f5e9d2;
-  --color-ash: #cfc4b0;
-  --color-dust: #8b7c63;
-  --color-dust-2: #5b513f;
+  --color-ink: #17181a;
+  --color-muted: #55565a;
 
-  /* Flame — primary accent and its variants */
-  --color-flame: #e8913a;
-  --color-flame-hot: #ff6a1f;
-  --color-flame-deep: #b85c1c;
-  --color-ember: #f5d49a;
+  /* Signal colours — each has one job (see design system README) */
+  --color-flame: #f26b1d;
+  --color-on-flame: #17181a;
+  --color-flame-text: #a63c06;
+  --color-hazard: #f5c400;
+  --color-on-hazard: #17181a;
+  --color-fire-red: #c8102e;
+  --color-on-fire-red: #ffffff;
+  --color-blueprint: #1d4f91;
+  --color-placard: #ffffff;
+  --color-on-placard: #17181a;
 
-  /* Hairline borders (orange-tinted at low alpha) */
-  --color-hairline: rgba(232, 145, 58, 0.18);
-  --color-hairline-2: rgba(245, 212, 154, 0.10);
+  /* Type — wired through next/font CSS variables in app/layout.tsx */
+  --font-stencil: var(--font-bs-stencil), "Big Shoulders Stencil", Impact, sans-serif;
+  --font-display: var(--font-bs), "Big Shoulders", Impact, "Arial Narrow", sans-serif;
+  --font-sans: var(--font-barlow), "Helvetica Neue", Arial, sans-serif;
+  --font-condensed: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
 
-  /* Fonts wired through next/font/google CSS variables */
-  --font-display: var(--font-anton), "Bebas Neue", Impact, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-inter), -apple-system, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* Radii: steel is cut square */
+  --radius-plate: 4px;
+
+  /* The one shadow */
+  --shadow-bench: 4px 4px 0 var(--color-weld);
+}
+
+[data-theme="night"] {
+  --color-ground: #111315;
+  --color-surface: #1a1d20;
+  --color-plate: #262a2e;
+  --color-seam: #3d4247;
+  --color-weld: #c9cbcd;
+  --color-ink: #ecebe7;
+  --color-muted: #a2a5a8;
+  --color-flame: #ff7a2e;
+  --color-flame-text: #ff8a45;
+  --color-fire-red: #d61f3b;
+  --color-blueprint: #7fb0ec;
+  --color-placard: #f4f3f0;
+  --shadow-bench: 4px 4px 0 #000000;
+  background: var(--color-ground);
+  color: var(--color-ink);
 }
 
 * {
@@ -36,144 +70,156 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* sticky nav */
+  background: var(--color-ground);
 }
 
-html,
 body {
-  background: var(--color-ink);
-  color: var(--color-bone);
+  background: var(--color-ground);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 27px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-body {
-  background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(232, 145, 58, 0.10), transparent 60%),
-    radial-gradient(900px 500px at 0% 30%, rgba(184, 92, 28, 0.06), transparent 60%),
-    var(--color-ink);
   overflow-x: hidden;
 }
 
-/* ——— film grain overlay ——— */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9  0 0 0 0 0.85  0 0 0 0 0.7  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.45'/></svg>");
-  mix-blend-mode: overlay;
-  opacity: 0.18;
+/* Variable Big Shoulders: let the browser pick the optical size. */
+.font-stencil,
+.font-display {
+  font-optical-sizing: auto;
 }
 
-/* ——— scroll reveal animation (controlled by Reveal client component) ——— */
+:focus-visible {
+  outline: 3px solid var(--color-blueprint);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-flame);
+  color: var(--color-on-flame);
+}
+
+/* ——— links in running copy ——— */
+.prose-link {
+  color: var(--color-flame-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ——— Button ——— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-family: var(--font-condensed);
+  font-size: 17px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--color-weld);
+  cursor: pointer;
+  transition: transform 80ms, box-shadow 80ms, background-color 80ms, color 80ms;
+}
+.btn-primary {
+  background: var(--color-flame);
+  color: var(--color-on-flame);
+  border-color: var(--color-on-flame);
+  box-shadow: var(--shadow-bench);
+}
+.btn-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--color-weld);
+}
+.btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+}
+.btn-secondary:hover {
+  background: var(--color-ink);
+  color: var(--color-ground);
+}
+.btn:disabled {
+  background: var(--color-plate);
+  color: var(--color-muted);
+  border-color: var(--color-seam);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* ——— Spec plate rivets ——— */
+.plate {
+  position: relative;
+  background: var(--color-surface);
+  border: 2px solid var(--color-weld);
+  border-radius: var(--radius-plate);
+}
+.plate::before,
+.plate::after,
+.plate > .rivets::before,
+.plate > .rivets::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-seam);
+  box-shadow: inset -1px -1px 0 var(--color-weld);
+}
+.plate::before { top: 8px; left: 8px; }
+.plate::after { top: 8px; right: 8px; }
+.plate > .rivets::before { bottom: 8px; left: 8px; }
+.plate > .rivets::after { bottom: 8px; right: 8px; }
+
+/* ——— Hazard band ——— */
+.hazard-band {
+  height: 24px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-hazard) 0 24px,
+    var(--color-on-hazard) 24px 48px
+  );
+  border-block: 2px solid var(--color-on-hazard);
+}
+
+/* ——— Checklist (booking work order) ——— */
+.check-box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-weld);
+  background: linear-gradient(var(--color-ink), var(--color-ink)) center / 8px 8px no-repeat;
+  flex: none;
+}
+
+/* ——— Swan mark: single black ink; flip it on night ——— */
+[data-theme="night"] .swan-mark {
+  filter: invert(1);
+}
+
+/* ——— scroll reveal (Reveal client component): a plain fade ——— */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 200ms ease-out;
 }
 .reveal.in {
   opacity: 1;
-  transform: none;
-}
-.reveal.delay-1 { transition-delay: 0.08s; }
-.reveal.delay-2 { transition-delay: 0.16s; }
-.reveal.delay-3 { transition-delay: 0.24s; }
-.reveal.delay-4 { transition-delay: 0.32s; }
-
-/* ——— hero ken-burns drift ——— */
-@keyframes kenburns {
-  0% { transform: scale(1.06) translate(0, 0); }
-  100% { transform: scale(1.14) translate(-2%, -1.5%); }
-}
-.kenburns {
-  animation: kenburns 24s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
-/* ——— hero pulsing dot ——— */
-@keyframes pulse-dot {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.25); }
-}
-.pulse-dot {
-  animation: pulse-dot 2.4s ease-in-out infinite;
-}
-
-/* ——— scroll-hint vertical line + traveling ember ——— */
-@keyframes scroll-dot {
-  0% { top: -14px; opacity: 0; }
-  30% { opacity: 1; }
-  100% { top: 42px; opacity: 0; }
-}
-.scroll-line {
-  width: 1px;
-  height: 42px;
-  background: linear-gradient(180deg, transparent, var(--color-flame));
-  position: relative;
-  overflow: hidden;
-}
-.scroll-line::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 14px;
-  background: var(--color-ember);
-  animation: scroll-dot 2.2s ease-in-out infinite;
-}
-
-/* ——— brand mark (radial flame disc with swan logo screened on top) ——— */
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 30% 30%,
-    var(--color-ember),
-    var(--color-flame) 40%,
-    var(--color-flame-deep) 70%,
-    #2a1a0c 100%
-  );
-  box-shadow:
-    0 0 18px rgba(232, 145, 58, 0.45),
-    inset 0 0 8px rgba(0, 0, 0, 0.4);
-  position: relative;
-  flex: 0 0 auto;
-}
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: url("/images/duck.png") center / 70% no-repeat;
-  filter: brightness(1.5) contrast(1.1);
-  mix-blend-mode: screen;
-}
-
-/* ——— schematic-card cross-hatched dark background, framed border ——— */
-.schem-card {
-  background:
-    repeating-linear-gradient(0deg, rgba(232, 145, 58, 0.025) 0 1px, transparent 1px 32px),
-    repeating-linear-gradient(90deg, rgba(232, 145, 58, 0.025) 0 1px, transparent 1px 32px),
-    linear-gradient(180deg, #0e0b08, #0a0807);
-  position: relative;
-}
-.schem-card::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid var(--color-hairline-2);
-  pointer-events: none;
-}
-
-/* ——— motion preferences ——— */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .kenburns { animation: none; }
-  .pulse-dot { animation: none; }
-  .scroll-line::after { animation: none; opacity: 0; }
+  .reveal { opacity: 1; transition: none; }
+  .btn { transition: none; }
+  .btn-primary:hover,
+  .btn-primary:active { transform: none; }
 }

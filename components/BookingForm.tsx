@@ -42,11 +42,11 @@ export function BookingForm() {
 
   if (status === "success") {
     return (
-      <div className="border border-flame/30 bg-flame/[0.04] p-8">
-        <div className="font-mono text-[11px] uppercase tracking-[0.32em] text-flame">
-          // Got it
+      <div role="status" className="border-2 border-weld bg-surface p-6">
+        <div className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
+          Work order received
         </div>
-        <p className="mt-3 font-serif text-2xl italic leading-snug text-bone">
+        <p className="mt-3 font-display text-[32px] font-extrabold leading-none text-ink">
           Thanks. We&rsquo;ll be in touch within 24 hours.
         </p>
       </div>
@@ -81,22 +81,18 @@ export function BookingForm() {
       />
 
       {status === "error" && (
-        <p className="border border-flame-hot/40 bg-flame-hot/[0.06] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.24em] text-flame-hot">
+        <p
+          role="alert"
+          className="border-2 border-weld bg-plate px-4 py-3 font-mono text-[12px] uppercase tracking-[0.12em] text-ink"
+        >
           {errorMessage}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="group inline-flex min-h-12 items-center gap-3.5 border border-flame bg-flame px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#1a0e04] transition-all hover:-translate-y-px hover:bg-[#ffa247] hover:shadow-[0_0_40px_rgba(232,145,58,.55),0_0_80px_rgba(255,106,31,.25),inset_0_0_12px_rgba(255,255,255,.18)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:bg-flame disabled:hover:shadow-none"
-      >
+      <button type="submit" disabled={isSubmitting} className="btn btn-primary">
         {isSubmitting ? "Sending…" : "Send inquiry"}
         {!isSubmitting && (
-          <span
-            aria-hidden
-            className="font-display text-lg transition-transform group-hover:translate-x-1"
-          >
+          <span aria-hidden className="font-mono font-medium">
             →
           </span>
         )}
@@ -129,13 +125,13 @@ function Field({
   as = "input",
 }: FieldProps) {
   const baseClass =
-    "block w-full border border-hairline-2 bg-ink-2 px-4 py-3 text-base text-bone outline-none transition-colors placeholder:text-dust-2 focus:border-flame focus:bg-ink-3 disabled:opacity-60";
+    "block w-full border-2 border-weld bg-surface px-4 py-3 text-[17px] leading-[27px] text-ink outline-none placeholder:text-muted focus-visible:outline-3 focus-visible:outline-blueprint focus-visible:outline-offset-2 disabled:bg-plate disabled:text-muted";
 
   return (
     <label className="block">
-      <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.24em] text-dust">
+      <span className="mb-2 block font-condensed text-[14px] font-semibold uppercase leading-[17px] tracking-[0.1em] text-ink">
         {label}
-        {required && <span className="text-flame"> *</span>}
+        {required && <span className="text-muted"> (required)</span>}
       </span>
       {as === "textarea" ? (
         <textarea

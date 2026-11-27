@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 
 type RevealProps = {
   children: React.ReactNode;
-  delay?: 1 | 2 | 3 | 4;
   className?: string;
 };
 
-export function Reveal({ children, delay, className = "" }: RevealProps) {
+/** Plain 200ms fade-in when the block scrolls into view. */
+export function Reveal({ children, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -23,18 +23,14 @@ export function Reveal({ children, delay, className = "" }: RevealProps) {
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.1 },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  const cls = ["reveal", delay ? `delay-${delay}` : "", className]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <div ref={ref} className={cls}>
+    <div ref={ref} className={["reveal", className].filter(Boolean).join(" ")}>
       {children}
     </div>
   );

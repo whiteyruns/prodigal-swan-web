@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="pt-24">
+    <main>
       <AboutSection />
       <SpecsTable />
       <SchematicsSection />

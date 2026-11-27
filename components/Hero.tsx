@@ -1,102 +1,58 @@
 import Link from "next/link";
 
-// Same file is reused as gallery slot 1 — browser caches once.
-const HERO_PHOTO = "/images/gallery-golden-hour.jpg";
+const HERO_PHOTO = "/images/gallery-crown-flame.jpg";
 
 export function Hero() {
   return (
     <header
       id="top"
-      className="relative flex h-screen min-h-[680px] items-end overflow-hidden"
+      className="mx-auto grid max-w-[1440px] items-end gap-10 px-6 pb-16 pt-12 md:grid-cols-[1.25fr_0.75fr] md:px-12 md:pb-24 md:pt-16"
     >
-      <div
-        className="kenburns absolute -inset-[4%] bg-cover bg-center bg-no-repeat"
-        role="img"
-        aria-label="The Prodigal Swan art car at golden hour on the Black Rock playa, with a person posed on top."
-        style={{ backgroundImage: `url('${HERO_PHOTO}')` }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(10,9,7,.45) 0%, rgba(10,9,7,.05) 28%, rgba(10,9,7,.15) 55%, rgba(10,9,7,.92) 100%), radial-gradient(900px 500px at 18% 80%, rgba(184,92,28,.32), transparent 60%)",
-        }}
-      />
-
-      <div className="relative z-10 w-full pb-[9vh]">
-        <div className="mx-auto max-w-[1480px] px-8 max-sm:px-5">
-          <div className="mb-5 flex items-center gap-4">
-            <span
-              className="pulse-dot h-2 w-2 rounded-full bg-flame"
-              style={{
-                boxShadow:
-                  "0 0 12px var(--color-flame), 0 0 24px rgba(232,145,58,0.6)",
-              }}
-            />
-            <span className="font-mono text-[11px] uppercase tracking-[0.4em] text-ember">
-              Est. 2016 · Las Vegas, NV · Bookable Now
-            </span>
-          </div>
-
-          <h1
-            className="mb-7 font-display uppercase text-bone"
-            style={{
-              fontSize: "clamp(72px, 18vw, 280px)",
-              lineHeight: 0.82,
-              letterSpacing: "-0.015em",
-              textShadow: "0 6px 60px rgba(0,0,0,.7), 0 2px 0 rgba(0,0,0,.4)",
-            }}
-          >
-            Prodigal
-            <br />
-            Swan
-          </h1>
-
-          <p
-            className="mb-10 max-w-[720px] font-serif italic text-ember"
-            style={{
-              fontSize: "clamp(20px, 2.4vw, 30px)",
-              lineHeight: 1.3,
-              textShadow: "0 2px 24px rgba(0,0,0,.6)",
-            }}
-          >
-            Self-discovery&rsquo;s a bitch{" "}
-            <em className="text-flame not-italic">
-              <span className="italic">when you&rsquo;re flammable.</span>
-            </em>
-          </p>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <Link
-              href="/contact"
-              className="group inline-flex min-h-12 items-center gap-3.5 border border-flame bg-flame px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#1a0e04] transition-all hover:-translate-y-px hover:bg-[#ffa247] hover:shadow-[0_0_40px_rgba(232,145,58,.55),0_0_80px_rgba(255,106,31,.25),inset_0_0_12px_rgba(255,255,255,.18)]"
-            >
-              Book for your event
-              <span
-                aria-hidden
-                className="font-display text-lg transition-transform duration-200 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </Link>
-            <div className="flex items-center gap-4 text-xs uppercase tracking-[0.18em] text-ash">
-              <span className="h-px w-6 bg-hairline" />
-              <span>Fire · LED · 10,000 lbs of attitude</span>
-            </div>
-          </div>
+      <div>
+        <div className="mb-6 flex items-center gap-3 font-mono text-[12px] uppercase leading-4 tracking-[0.12em] text-muted">
+          <span aria-hidden className="h-2 w-2 rounded-full bg-flame" />
+          <span>Est. 2016 · Las Vegas, NV · Bookable now</span>
         </div>
+
+        <h1
+          className="font-stencil font-black uppercase text-ink"
+          style={{ fontSize: "clamp(84px, 15vw, 216px)", lineHeight: 0.84 }}
+        >
+          Prodigal
+          <br />
+          Swan
+        </h1>
+
+        <p className="mt-8 max-w-[34ch] text-[21px] font-medium leading-[31px] text-ink md:text-[26px] md:leading-[34px]">
+          Self-discovery&rsquo;s a bitch when you&rsquo;re{" "}
+          <span className="text-flame-text">flammable.</span>
+        </p>
+
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Link href="/contact" className="btn btn-primary">
+            Book the Swan <span aria-hidden className="font-mono font-medium">→</span>
+          </Link>
+          <Link href="/#specs" className="btn btn-secondary">
+            See the specs
+          </Link>
+        </div>
+
+        <p className="mt-10 font-mono text-[12px] uppercase leading-4 tracking-[0.12em] text-muted">
+          Fire · LED · 10,000 lb of attitude
+        </p>
       </div>
 
-      <a
-        href="#about"
-        className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2.5 text-ash"
-        aria-label="Scroll to about"
-      >
-        <span className="font-mono text-[10px] uppercase tracking-[0.36em]">
-          Scroll
-        </span>
-        <span className="scroll-line" aria-hidden />
-      </a>
+      <figure className="relative m-0 border-2 border-weld bg-plate">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={HERO_PHOTO}
+          alt="The Prodigal Swan firing its propane crown flame at dusk on the playa, two riders standing on its back."
+          className="block aspect-[3/4] h-auto w-full object-cover"
+        />
+        <figcaption className="absolute bottom-0 left-0 bg-ink px-2 py-1 font-mono text-[12px] uppercase leading-4 tracking-[0.12em] text-ground">
+          Crown flame · Black Rock City
+        </figcaption>
+      </figure>
     </header>
   );
 }
